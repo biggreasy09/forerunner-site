@@ -217,7 +217,7 @@ section{padding:12vh var(--g)}
   <img class="cut" src="assets/kenny.webp" alt="Kenneth Vargas, smiling, in a cap and sunglasses">
   <h1 aria-label="Kenneth Vargas"><span class="ln"><span class="w">Kenneth</span></span><span class="ln"><span class="w">Vargas</span></span></h1>
   <div class="hero-row">
-    <div class="typecast">Photographer —<br><span class="word" id="typecast">Filmmaker</span></div>
+    <div class="typecast">Filmmaker —<br><span class="word" id="typecast">Director</span></div>
     <p>Producer, cinematographer and editor in Los Angeles, making inclusive, intimate stories that ask you to see the world through someone else's eyes.</p>
     <div class="right m"><span class="mute">Based in</span><br>Los Angeles, CA<br><span class="mute">Screen Arts</span><br>Pepperdine University</div>
   </div>
@@ -468,7 +468,7 @@ section{padding:12vh var(--g)}
     .from('.hero-row > *', { opacity: 0, y: 20, stagger: .08, duration: .9 }, .7)
     .from('.hero .cut', { xPercent: 8, opacity: 0, duration: 1.8 }, .2);
   gsap.to('.hero .cut', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  const roles = ['Filmmaker', 'Storyteller', 'Producer', 'Cinematographer', 'Editor'];
+  const roles = ['Director', 'Cinematographer', 'Editor', 'Producer', 'Photographer', 'Storyteller'];
   let ri = 0;
   if (hasScramble) setInterval(() => { ri = (ri + 1) % roles.length; gsap.to('#typecast', { duration: 1, scrambleText: { text: roles[ri], chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', speed: .6 } }); }, 2600);
 
