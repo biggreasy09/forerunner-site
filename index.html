@@ -59,19 +59,26 @@ a{color:inherit;text-decoration:none}
 
 /* hero */
 .hero{position:relative;min-height:calc(100svh - 44px);padding:0 var(--g);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
-.hero .cut{position:absolute;right:0;bottom:0;height:93%;width:auto;max-width:62%;object-fit:contain;object-position:right bottom;filter:none;z-index:-2}
-.hero::before{content:"";position:absolute;right:0;top:0;width:70%;height:100%;z-index:-3;background:radial-gradient(ellipse 55% 60% at 68% 42%,#232325 0%,transparent 70%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,11,12,.96) 0%,rgba(11,11,12,.6) 18%,transparent 36%);pointer-events:none}
+.hero .cut{position:absolute;right:0;bottom:0;height:93%;width:auto;max-width:62%;object-fit:contain;object-position:right bottom;filter:none;z-index:-2;-webkit-mask-image:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 40%);mask-image:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 40%)}
+.hline{position:absolute;left:var(--g);right:var(--g);top:0;height:2px;z-index:-3;pointer-events:none;--fs:100%;--fe:100%;background:linear-gradient(90deg,var(--line) 0,var(--line) var(--fs),transparent var(--fe))}
+.hero::before{content:"";position:absolute;right:0;top:0;width:70%;height:100%;z-index:-4;background:radial-gradient(ellipse 55% 60% at 68% 42%,#232325 0%,transparent 70%)}
 .hero h1{align-self:center;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:12vw;line-height:.8;letter-spacing:-.01em;white-space:nowrap;justify-self:start;padding-top:2vh}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .w{display:inline-block}
-.hero-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:end;border-top:2px solid var(--line);padding:18px 0 22px}
+.hero-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:end;padding:20px 0 22px}
 .typecast{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.2vw,64px);text-transform:uppercase;line-height:.9}
 .typecast .word{color:var(--y)}
 .hero-row p{font-size:15px;line-height:1.55;max-width:38ch;color:#dedbd4}
 .hero-row .right{text-align:right;line-height:1.6}
 @media(max-width:860px){.hero-row{grid-template-columns:minmax(0,1fr)}.hero-row .right{text-align:left}}
-@media(max-width:700px){.hero{min-height:calc(100svh - 44px)}.hero .cut{height:72%;max-width:100%;bottom:18%}.hero::after{background:linear-gradient(0deg,rgba(11,11,12,1) 0%,rgba(11,11,12,.92) 28%,transparent 48%)}.hero h1{align-self:start;padding-top:4vh}}
+@media(min-width:701px) and (max-width:860px){.hero-row>*{max-width:46%}}
+@media(max-width:700px){
+.hero{display:flex;flex-direction:column;min-height:0;padding-top:4vh}
+.hero h1{order:1;align-self:flex-start;padding-top:0}
+.hero .cut{order:2;position:relative;right:auto;bottom:auto;align-self:flex-end;width:74%;max-width:340px;height:auto;margin:-6vw calc(var(--g) * -1) 0 0;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 28%);mask-image:linear-gradient(0deg,transparent 0%,#000 28%)}
+.hero-row{order:3}
+.hero::before{width:100%;background:radial-gradient(ellipse 60% 34% at 70% 42%,#232325 0%,transparent 70%)}
+}
 
 /* ticker */
 .ticker{background:var(--y);color:#000;overflow:hidden;padding:14px 0}
@@ -206,6 +213,7 @@ section{padding:12vh var(--g)}
 
 <main id="top">
 <section class="hero">
+  <i class="hline" aria-hidden="true"></i>
   <img class="cut" src="assets/kenny.webp" alt="Kenneth Vargas, smiling, in a cap and sunglasses">
   <h1 aria-label="Kenneth Vargas"><span class="ln"><span class="w">Kenneth</span></span><span class="ln"><span class="w">Vargas</span></span></h1>
   <div class="hero-row">
@@ -354,6 +362,47 @@ section{padding:12vh var(--g)}
   fit();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); window.ScrollTrigger && ScrollTrigger.refresh(); });
   addEventListener('resize', fit);
+
+  /* Hero rule: sits at the top of the hero row, behind Kenny, fading out just before it meets his silhouette */
+  const hero = document.querySelector('.hero'), hl = document.querySelector('.hline'), row = document.querySelector('.hero-row'), cut = document.querySelector('.hero .cut');
+  let alpha = null, aw = 0, ah = 0;
+  const readAlpha = () => {
+    try {
+      aw = 320; ah = Math.round(aw * cut.naturalHeight / cut.naturalWidth);
+      const c = document.createElement('canvas'); c.width = aw; c.height = ah;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(cut, 0, 0, aw, ah);
+      const d = x.getImageData(0, 0, aw, ah).data; alpha = new Uint8Array(aw * ah);
+      for (let i = 0; i < aw * ah; i++) alpha[i] = d[i * 4 + 3];
+    } catch (e) { alpha = null; }
+  };
+  const placeLine = () => {
+    const hr = hero.getBoundingClientRect(), y = row.getBoundingClientRect().top;
+    hl.style.top = (y - hr.top) + 'px';
+    const lr = hl.getBoundingClientRect(), W = lr.width;
+    if (!cut.naturalWidth) return;
+    const r = cut.getBoundingClientRect(), sc = Math.min(r.width / cut.naturalWidth, r.height / cut.naturalHeight);
+    const cw = cut.naturalWidth * sc, ch = cut.naturalHeight * sc, cl = r.right - cw, ct = r.bottom - ch;
+    let edge = cl;
+    if (alpha) {
+      const phone = innerWidth <= 700, pad = phone ? 4 : 24, y0 = Math.floor((y - pad - ct) / ch * ah), y1 = Math.ceil((y + pad - ct) / ch * ah);
+      let minX = aw;
+      const maskAt = f => phone ? Math.min(1, f / .28) : (f < .14 ? f / .14 * .35 : Math.min(1, .35 + (f - .14) / .26 * .65)); // matches the CSS mask on .cut
+      for (let yy = Math.max(0, y0); yy <= Math.min(ah - 1, y1); yy++) {
+        const k = maskAt(1 - yy / ah);
+        for (let xx = 0; xx < minX; xx++) if (alpha[yy * aw + xx] * k > 60) { minX = xx; break; }
+      }
+      edge = (y1 < 0 || y0 > ah - 1 || minX === aw) ? Infinity : cl + minX / aw * cw;
+    }
+    const fe = edge - lr.left - 16, fade = Math.max(80, Math.min(220, W * .14));
+    if (!isFinite(fe) || fe >= W) { hl.style.setProperty('--fs', '100%'); hl.style.setProperty('--fe', '100%'); return; }
+    hl.style.setProperty('--fe', Math.max(0, fe) + 'px'); hl.style.setProperty('--fs', Math.max(0, fe - fade) + 'px');
+  };
+  let lq = 0; const queueLine = () => { if (!lq) lq = requestAnimationFrame(() => { lq = 0; placeLine(); }); };
+  const initLine = () => { readAlpha(); placeLine(); };
+  cut.complete ? initLine() : cut.addEventListener('load', initLine);
+  addEventListener('resize', queueLine); addEventListener('scroll', queueLine, { passive: true });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(queueLine);
+  setTimeout(queueLine, 2200);
 
   /* Running timecode (24fps) */
   const tc = document.getElementById('tc'), t0 = performance.now();
