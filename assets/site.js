@@ -8,7 +8,7 @@
 
   /* Kenneth's email: set it here once. Every "Say hi" / Contact link opens a new email to it.
      Until it's set, those links keep pointing at his LinkedIn. */
-  const EMAIL = '';
+  const EMAIL = 'kennethvargash@gmail.com';
   if (EMAIL) $$('[data-email]').forEach(a => { a.href = 'mailto:' + EMAIL + (a.dataset.subject ? '?subject=' + encodeURIComponent(a.dataset.subject) : ''); });
 
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
