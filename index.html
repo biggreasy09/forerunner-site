@@ -123,7 +123,7 @@ section{padding:12vh var(--g)}
 .film-body p{font-size:17px;line-height:1.55;max-width:60ch;color:#d9d6cf;grid-column:2}
 .film-body .cr{grid-column:3;font-size:14px;line-height:1.7}
 .film-body .cr b{display:block;font-weight:500}
-.watch{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);transition:background .2s,color .2s}
+.watch{display:inline-flex;background:none;color:inherit;cursor:pointer;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);transition:background .2s,color .2s}
 .watch:hover{background:var(--y);color:#000;border-color:var(--y)}
 .acc .row{display:grid;grid-template-columns:70px minmax(0,2.4fr) minmax(0,1.4fr) minmax(0,1fr) 40px;gap:12px;padding:14px 0;border-top:1px dashed var(--thin);font-size:15px;align-items:baseline;transition:color .2s}
 .acc .row:first-child{border-top:0}
@@ -229,7 +229,7 @@ section{padding:12vh var(--g)}
 
 <section id="films">
   <div class="sh"><h2>Films</h2><span class="m mute">Roll 02 · 6 shorts · Director, DP, editor</span></div>
-  <div class="reel" role="button" tabindex="0" data-vimeo="982111174" aria-label="Play Cinematography and Editing Reel 2024">
+  <div class="reel" role="button" tabindex="0" data-vimeo="982111174" data-title="Cinematography &amp; editing reel 2024" aria-label="Play Cinematography and Editing Reel 2024">
     <img src="assets/light-posts.jpg" alt="">
     <div class="hud m">
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
@@ -316,9 +316,9 @@ section{padding:12vh var(--g)}
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const VIMEO = 'https://vimeo.com/user108082365';
-  // To link a film directly, add url:'https://vimeo.com/123456' to its entry.
+  // To play a film in the pop-up player, add its Vimeo ID, e.g. vimeo:'982063746'.
   const films = [
-    {t:'In Waves', k:'Psychological thriller', d:'Haunted by her past, Mia realizes that her worst nightmare may soon come back into her life. Selected for production in Screen Arts Production II.', c:[['Director, editor','Kenneth Vargas'],['Cinematographer','Emily Wildwood']]},
+    {t:'In Waves', vimeo:'982063746', k:'Psychological thriller', d:'Haunted by her past, Mia realizes that her worst nightmare may soon come back into her life. Selected for production in Screen Arts Production II.', c:[['Director, editor','Kenneth Vargas'],['Cinematographer','Emily Wildwood']]},
     {t:'Let Go', k:'Drama', d:'A young man comes out to his father. Built as a final project around one clear character arc.', c:[['Director, editor','Kenneth Vargas']]},
     {t:'Cheesecake', k:'Drama, multi-camera', d:'Waiting at a dinner date he spent weeks planning, a young man hopes to revive a past relationship.', c:[['Director, editor','Kenneth Vargas']]},
     {t:'Life at Three Years Old', k:'Documentary', d:'An unlikely and fascinating subject: the director interviews his three-year-old sister about her world.', c:[['Director','Kenneth Vargas'],['Cinematographer','Mary Paige Rowsey']]},
@@ -328,7 +328,7 @@ section{padding:12vh var(--g)}
   document.getElementById('filmAcc').innerHTML = films.map((f, i) => `
     <details${i === 0 ? ' open' : ''}><summary><span class="m mute">02${'ABCDEF'[i]}</span><h3>${esc(f.t)}</h3><span class="m kind">${esc(f.k)}</span><span class="plus">+</span></summary>
       <div class="film-body"><span class="m mute">Logline</span>
-        <div style="grid-column:2"><p style="grid-column:auto">${esc(f.d)}</p><a class="watch m" href="${esc(f.url || VIMEO)}" data-cursor="Play">▶ Watch</a></div>
+        <div style="grid-column:2"><p style="grid-column:auto">${esc(f.d)}</p>${f.vimeo ? `<button type="button" class="watch m" data-vimeo="${esc(f.vimeo)}" data-title="${esc(f.t)}" data-cursor="Play">▶ Watch</button>` : `<a class="watch m" href="${esc(VIMEO)}" data-cursor="Vimeo">▶ Watch on Vimeo</a>`}</div>
         <div class="cr m">${f.c.map(([r, n]) => `<span class="mute">${esc(r)}</span><b>${esc(n)}</b>`).join('')}</div>
       </div></details>`).join('');
 
@@ -415,16 +415,18 @@ section{padding:12vh var(--g)}
   const show = () => { modal.classList.add('open'); lenis && lenis.stop(); window.gsap && gsap.from(box, { scale: .94, opacity: 0, duration: .5, ease: 'expo.out' }); };
   const open = src => { box.className = 'modal-box'; box.innerHTML = ''; const im = new Image(); im.src = src; im.alt = ''; box.appendChild(im); show(); };
   const close = () => { modal.classList.remove('open'); box.innerHTML = ''; lenis && lenis.start(); };
-  const reelEl = document.querySelector('.reel');
-  const playReel = e => {
-    e.preventDefault();
-    const id = reelEl.dataset.vimeo;
+  const esc2 = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const playVideo = (id, title) => {
+    if (!/^\d+$/.test(id)) return;
     box.className = 'modal-box video';
-    box.innerHTML = `<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&title=0&byline=0&portrait=0&color=ffd60a" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Cinematography &amp; Editing Reel 2024"></iframe></div><div class="vid-cap m"><span>Cinematography &amp; editing reel 2024</span><span class="mute">Esc to close</span></div>`;
+    box.innerHTML = `<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&title=0&byline=0&portrait=0&color=ffd60a" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="${esc2(title)}"></iframe></div><div class="vid-cap m"><span>${esc2(title)}</span><span class="mute">Esc to close</span></div>`;
     show();
   };
-  reelEl.addEventListener('click', playReel);
-  reelEl.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && playReel(e));
+  document.querySelectorAll('[data-vimeo]').forEach(el => {
+    const go = e => { e.preventDefault(); playVideo(el.dataset.vimeo, el.dataset.title || ''); };
+    el.addEventListener('click', go);
+    if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && go(e));
+  });
   document.querySelectorAll('.frame').forEach(f => { f.addEventListener('click', () => open(f.dataset.full)); f.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open(f.dataset.full))); });
   modal.addEventListener('click', e => (e.target === modal || e.target.closest('.modal-close')) && close());
   addEventListener('keydown', e => e.key === 'Escape' && close());
