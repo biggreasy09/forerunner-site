@@ -149,10 +149,10 @@ section{padding:12vh var(--g)}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:radial-gradient(circle at 10px 6px,#f1efe8 0 4px,transparent 4.5px);background-size:26px 12px;opacity:.45}
 .strip::before{top:4px}.strip::after{bottom:4px}
 .frame{position:relative;aspect-ratio:3/2;overflow:hidden;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s;cursor:pointer}
-.frame img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.frame img{filter:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .frame:hover,.frame:focus-visible{outline-color:var(--y)}
-.frame:hover img,.frame:focus-visible img{transform:scale(1.06);filter:grayscale(0) contrast(1.05)}
-.frame .no{position:absolute;left:8px;bottom:6px;color:#f1efe8;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.frame:hover img,.frame:focus-visible img{transform:scale(1.06)}
+.frame .no{position:absolute;left:8px;bottom:8px;color:#f1efe8;font-family:var(--mono);font-size:11px;letter-spacing:.08em;background:rgba(11,11,12,.72);padding:4px 7px}
 .frame .tag{position:absolute;right:8px;top:8px;background:var(--y);color:#000;padding:4px 7px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .frame:hover .tag{transform:scale(1)}
 .sheet-cap{display:flex;justify-content:space-between;gap:12px;color:#aaa;padding:10px 4px 0;flex-wrap:wrap}
@@ -485,7 +485,6 @@ section{padding:12vh var(--g)}
 
   /* Contact sheet frames develop in */
   gsap.from('.frame', { clipPath: 'inset(0 0 100% 0)', stagger: .08, duration: 1.1, ease: 'expo.inOut', scrollTrigger: { trigger: '.strip', start: 'top 75%' } });
-  gsap.from('.frame img', { filter: 'grayscale(1) brightness(3) blur(6px)', stagger: .08, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: '.strip', start: 'top 75%' } });
 
   /* Spec counters */
   document.querySelectorAll('.count').forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.dataset.to, duration: 1.6, ease: 'power2.out', onUpdate: () => { c.textContent = Math.round(o.v); }, scrollTrigger: { trigger: c, start: 'top 90%' } }); });
