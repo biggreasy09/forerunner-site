@@ -92,7 +92,7 @@ section{padding:12vh var(--g)}
 .sh h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.82}
 
 /* reel HUD */
-.reel{position:relative;display:block;aspect-ratio:21/9;overflow:hidden;background:#000;color:#fff;margin-bottom:56px}
+.reel{position:relative;display:block;cursor:pointer;aspect-ratio:21/9;overflow:hidden;background:#000;color:#fff;margin-bottom:56px}
 .reel img{opacity:.7;filter:grayscale(1) contrast(1.1)}
 .reel .hud{position:absolute;inset:0;padding:18px;display:grid;grid-template-rows:auto 1fr auto}
 .hud-top,.hud-bot{display:flex;justify-content:space-between;gap:12px}
@@ -229,7 +229,7 @@ section{padding:12vh var(--g)}
 
 <section id="films">
   <div class="sh"><h2>Films</h2><span class="m mute">Roll 02 · 6 shorts · Director, DP, editor</span></div>
-  <a class="reel" href="https://vimeo.com/982111174" data-vimeo="982111174" aria-label="Play Cinematography and Editing Reel 2024">
+  <div class="reel" role="button" tabindex="0" data-vimeo="982111174" aria-label="Play Cinematography and Editing Reel 2024">
     <img src="assets/light-posts.jpg" alt="">
     <div class="hud m">
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
@@ -237,7 +237,7 @@ section{padding:12vh var(--g)}
       <div class="hud-mid"><span>▶ Play reel</span></div>
       <div style="padding:0 22px 14px"><div class="hud-bot"><span>Cinematography &amp; editing reel 2024</span><span id="reel-tc">00:00</span></div><div class="progress"><i></i></div></div>
     </div>
-  </a>
+  </div>
   <div class="acc" id="filmAcc"></div>
 </section>
 
@@ -416,13 +416,15 @@ section{padding:12vh var(--g)}
   const open = src => { box.className = 'modal-box'; box.innerHTML = ''; const im = new Image(); im.src = src; im.alt = ''; box.appendChild(im); show(); };
   const close = () => { modal.classList.remove('open'); box.innerHTML = ''; lenis && lenis.start(); };
   const reelEl = document.querySelector('.reel');
-  reelEl.addEventListener('click', e => {
+  const playReel = e => {
     e.preventDefault();
     const id = reelEl.dataset.vimeo;
     box.className = 'modal-box video';
-    box.innerHTML = `<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&title=0&byline=0&portrait=0&color=ffd60a" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Cinematography &amp; Editing Reel 2024"></iframe></div><div class="vid-cap m"><span>Cinematography &amp; editing reel 2024</span><a href="https://vimeo.com/${id}">Open on Vimeo ↗</a></div>`;
+    box.innerHTML = `<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&title=0&byline=0&portrait=0&color=ffd60a" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Cinematography &amp; Editing Reel 2024"></iframe></div><div class="vid-cap m"><span>Cinematography &amp; editing reel 2024</span><span class="mute">Esc to close</span></div>`;
     show();
-  });
+  };
+  reelEl.addEventListener('click', playReel);
+  reelEl.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && playReel(e));
   document.querySelectorAll('.frame').forEach(f => { f.addEventListener('click', () => open(f.dataset.full)); f.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open(f.dataset.full))); });
   modal.addEventListener('click', e => (e.target === modal || e.target.closest('.modal-close')) && close());
   addEventListener('keydown', e => e.key === 'Escape' && close());
