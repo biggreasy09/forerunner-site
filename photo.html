@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography — Kenneth Vargas</title>
+<meta name="description" content="Photography by Kenneth Vargas: portraits, destinations, street, events, light and cars.">
+<meta property="og:title" content="Photography — Kenneth Vargas">
+<meta property="og:description" content="Photography by Kenneth Vargas: portraits, destinations, street, events, light and cars.">
+<meta property="og:image" content="assets/kenny.webp">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="slate m">
+  <a href="index.html" class="brandcell" aria-label="Forerunner home"><img src="assets/symbol.png" alt=""><span><span class="mute">Prod.</span>Forerunner</span></a>
+  <a href="index.html#films"><span class="mute">Scene 01</span>Films</a>
+  <a href="photo.html" aria-current="page"><span class="mute">Scene 02</span>Photo</a>
+  <a href="digital.html"><span class="mute">Scene 03</span>Digital</a>
+  <a href="about.html"><span class="mute">Scene 04</span>About</a>
+  <a href="#book"><span class="mute">Scene 05</span>Contact</a>
+  <div class="hide-sm"><span class="mute">Timecode</span><span class="tc" id="tc">00:00:00:00</span></div>
+</header>
+<main id="top">
+<section class="page-hero">
+  <span class="m mute">Scene 02 · Photography</span>
+  <h1>Photo&shy;graphy</h1>
+  <div class="lede"><p>Portraits, places, protests and the light at the end of the day. Six series, shot on mirrorless and on iPhone.</p><span class="m"><span class="mute">Series</span><br>6<br><span class="mute">Based in</span><br>Los Angeles, CA</span></div>
+</section>
+
+<section id="sheet">
+  <div class="sh"><h2>Contact<br>Sheet</h2><span class="m mute">Roll 02 · 6 frames · click to enlarge</span></div>
+  <div class="sheet">
+    <div class="strip" id="strip"></div>
+    <div class="sheet-cap m"><span>Photography ▸ Kenneth Vargas</span><span>Portraits · Destinations · Street · Events · Light · Cars</span></div>
+  </div>
+</section>
+</main>
+
+<section class="book" id="book">
+  <span class="m">Scene 05 — That's a wrap</span>
+  <h2><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together" data-cursor="Say hi">Work with<br>Kenneth</a></h2>
+  <div class="reps">
+    <div><span class="m" style="opacity:.65">Projects</span><p>Films, branded work, photography and podcasts. <a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together">Get in touch</a> to talk about the story.</p></div>
+    <div><span class="m" style="opacity:.65">Watch & follow</span><p><a href="https://vimeo.com/user108082365">Vimeo</a><br><a href="https://www.instagram.com/biggreasy/">Instagram @biggreasy</a><br><a href="https://www.linkedin.com/in/kenneth-vargas/">LinkedIn</a></p></div>
+    <div><span class="m" style="opacity:.65">Based in</span><p>Los Angeles, California<br><a href="https://www.forerunnerstudios.com/s/Resume-for-Online-Use.pdf">Download résumé</a></p></div>
+  </div>
+  <div class="foot m"><span><img src="assets/symbol.png" alt="">© <span id="yr">2026</span> Forerunner · Kenneth Vargas</span><nav><a href="index.html#films">Films</a><a href="photo.html">Photo</a><a href="digital.html">Digital</a><a href="about.html">About</a><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Hello">Contact</a></nav></div>
+</section>
+
+<div class="modal" id="modal" data-lenis-prevent>
+  <button class="modal-close m">Close ✕</button>
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shots = [
+    ['hero-portrait.jpg', 'Portraits', 'Magenta long-exposure portrait', '70% 40%'],
+    ['destinations.jpg', 'Destinations', 'Seven Magic Mountains in the Nevada desert', '50% 50%'],
+    ['shot-on-iphone.jpg', 'Shot on iPhone', 'Street protest with a Mi Cuerpo Mi Elección sign', '50% 45%'],
+    ['events.jpg', 'Events', 'A child and a volunteer laughing at a community event', '40% 40%'],
+    ['light-posts.jpg', 'Light posts', 'A lone light post against a sunset', '50% 50%'],
+    ['cars.jpg', 'Cars', 'A rusted vintage van on a lawn', '50% 55%']
+  ];
+  document.getElementById('strip').innerHTML = shots.map(([f, l, a, p], i) => `
+    <div class="frame" tabindex="0" role="button" aria-label="Enlarge ${esc(l)}" data-full="assets/${esc(f)}"><img src="assets/${esc(f)}" alt="${esc(a)}" style="object-position:${esc(p)}"><span class="no">0${i + 1}A ▸ ${esc(l)}</span><span class="tag m">Select</span></div>`).join('');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -4,211 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forerunner — Kenneth Vargas</title>
-<meta name="description" content="Kenneth Vargas: photographer, filmmaker, storyteller. Producer, cinematographer and editor in Los Angeles.">
+<meta name="description" content="Kenneth Vargas: filmmaker, director, cinematographer and editor in Los Angeles.">
 <meta property="og:title" content="Forerunner — Kenneth Vargas">
+<meta property="og:description" content="Kenneth Vargas: filmmaker, director, cinematographer and editor in Los Angeles.">
 <meta property="og:image" content="assets/kenny.webp">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a filmmaker's portfolio, built like a camera department at night
-   IDEA a production slate and a developed contact sheet, the same system as Luke's site, in dark mode
-   PICTURE his magenta portrait as a grayscale hero strip, then a 35mm contact sheet of his photo series
-   COLOUR near-black #0b0b0c ground, bone ink #f1efe8, yellow #ffd60a accent (cursor, timecode, hovers, the closing band)
-   TYPE Big Shoulders Display for the slab titles, IBM Plex Mono for slate labels, Plex Sans for reading
-   LAYOUT laptop: giant name across the width, image strip, three-column row; phone: name on two lines, one column */
-html.lenis,html.lenis body{height:auto}
-.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
-.lenis [data-lenis-prevent]{overscroll-behavior:contain}
-
-:root{
-  color-scheme:dark;
-  --bg:#0b0b0c; --bg2:#141416; --ink:#f1efe8; --line:#f1efe8; --thin:rgba(241,239,232,.22); --mute:#8d8a84; --y:#ffd60a;
-  --display:"Big Shoulders Display", Impact, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, monospace;
-  --sans:"IBM Plex Sans", system-ui, sans-serif;
-  --g:clamp(16px,2.6vw,40px);
-}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{background:var(--bg)}
-body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-@media (hover:hover) and (pointer:fine){body,a,button,summary,[role=button]{cursor:none}}
-img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--y);color:#000}
-.m{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.mute{color:var(--mute)}
-.yl{color:var(--y)}
-
-/* cursor */
-.cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--y);pointer-events:none;z-index:200;transform:translate(-50%,-50%);display:grid;place-items:center;color:#000;font-family:var(--mono);font-size:10px;letter-spacing:.08em;overflow:hidden;white-space:nowrap}
-@media (hover:none),(pointer:coarse){.cursor{display:none}}
-
-/* slate header */
-.slate{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:50}
-.slate>*{padding:12px var(--g);border-right:1px solid var(--thin);transition:background .2s,color .2s}
-.slate>*:last-child{border-right:0}
-.slate span{display:block}
-.slate a:hover{background:var(--y);color:#000}
-.slate a:hover .mute{color:#000}
-.slate .tc{color:var(--y)}
-.brandcell{display:flex!important;align-items:center;gap:10px}
-.brandcell img{width:26px;height:26px;filter:none;flex:none}
-@media(max-width:860px){.slate{grid-template-columns:repeat(3,minmax(0,1fr))}.slate .hide-sm{display:none}}
-
-/* hero */
-.hero{position:relative;min-height:calc(100svh - 44px);padding:0 var(--g);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
-.hero .cut{position:absolute;right:0;bottom:0;height:93%;width:auto;max-width:62%;object-fit:contain;object-position:right bottom;filter:none;z-index:-2;-webkit-mask-image:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 40%);mask-image:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 40%)}
-.hline{position:absolute;left:var(--g);right:var(--g);top:0;height:2px;z-index:-3;pointer-events:none;--fs:100%;--fe:100%;background:linear-gradient(90deg,var(--line) 0,var(--line) var(--fs),transparent var(--fe))}
-.hero::before{content:"";position:absolute;right:0;top:0;width:70%;height:100%;z-index:-4;background:radial-gradient(ellipse 55% 60% at 68% 42%,#232325 0%,transparent 70%)}
-.hero h1{align-self:center;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:12vw;line-height:.8;letter-spacing:-.01em;white-space:nowrap;justify-self:start;padding-top:2vh}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
-.hero h1 .w{display:inline-block}
-.hero-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:end;padding:20px 0 22px}
-.typecast{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.2vw,64px);text-transform:uppercase;line-height:.9}
-.typecast .word{color:var(--y)}
-.hero-row p{font-size:16px;line-height:1.5;max-width:46ch;color:#dedbd4;text-wrap:balance;align-self:center}
-.hero-row .right{text-align:right;line-height:1.6}
-@media(max-width:860px){.hero-row{grid-template-columns:minmax(0,1fr)}.hero-row .right{text-align:left}}
-@media(min-width:701px) and (max-width:860px){.hero-row>*{max-width:46%}}
-@media(max-width:700px){
-.hero{display:flex;flex-direction:column;min-height:0;padding-top:4vh}
-.hero h1{order:1;align-self:flex-start;padding-top:0}
-.hero .cut{order:2;position:relative;right:auto;bottom:auto;align-self:flex-end;width:74%;max-width:340px;height:auto;margin:-6vw calc(var(--g) * -1) 0 0;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 28%);mask-image:linear-gradient(0deg,transparent 0%,#000 28%)}
-.hero-row{order:3}
-.hero::before{width:100%;background:radial-gradient(ellipse 60% 34% at 70% 42%,#232325 0%,transparent 70%)}
-}
-
-/* ticker */
-.ticker{background:var(--y);color:#000;overflow:hidden;padding:14px 0}
-.ticker-inner{display:flex;width:max-content}
-.ticker span{font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
-.ticker span::after{content:"✦";font-size:18px}
-
-/* section scaffold */
-section{padding:12vh var(--g)}
-.sh{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:40px;gap:20px;flex-wrap:wrap}
-.sh h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.82}
-
-/* reel HUD */
-.reel{position:relative;display:block;cursor:pointer;aspect-ratio:21/9;overflow:hidden;background:#000;color:#fff;margin-bottom:56px}
-.reel img{opacity:.7;filter:grayscale(1) contrast(1.1)}
-.reel .hud{position:absolute;inset:0;padding:18px;display:grid;grid-template-rows:auto 1fr auto}
-.hud-top,.hud-bot{display:flex;justify-content:space-between;gap:12px}
-.rec{display:inline-flex;align-items:center;gap:8px}
-.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hud .corner{position:absolute;width:26px;height:26px;border:2px solid #fff}
-.c1{top:14px;left:14px;border-right:0!important;border-bottom:0!important}.c2{top:14px;right:14px;border-left:0!important;border-bottom:0!important}.c3{bottom:14px;left:14px;border-right:0!important;border-top:0!important}.c4{bottom:14px;right:14px;border-left:0!important;border-top:0!important}
-.hud-mid{display:grid;place-items:center}
-.hud-mid span{font-family:var(--display);font-weight:900;font-size:clamp(40px,7vw,120px);text-transform:uppercase;line-height:1;transition:color .3s}
-.reel:hover .hud-mid span{color:var(--y)}
-.progress{height:3px;background:rgba(255,255,255,.25);margin-top:10px}
-.progress i{display:block;height:100%;width:0;background:var(--y)}
-@media(max-width:700px){.reel{aspect-ratio:4/3}}
-
-/* accordion (films + digital) */
-.acc{border-top:2px solid var(--line)}
-.acc details{border-bottom:1px solid var(--thin)}
-.acc summary{list-style:none;display:grid;grid-template-columns:70px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:18px 0;cursor:pointer}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,5vw,72px);line-height:.9;transition:color .2s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.acc summary:hover h3,.acc summary:focus-visible h3{color:var(--y);transform:translateX(10px)}
-.acc summary:focus-visible{outline:none}
-.acc .plus{font-family:var(--mono);font-size:28px;transition:transform .4s}
-.acc details[open] .plus{transform:rotate(45deg);color:var(--y)}
-.acc .kind{color:var(--mute)}
-.film-body{display:grid;grid-template-columns:70px minmax(0,2fr) minmax(0,1fr);gap:12px 24px;padding:0 0 26px}
-.film-body p{font-size:17px;line-height:1.55;max-width:60ch;color:#d9d6cf;grid-column:2}
-.film-body .cr{grid-column:3;font-size:14px;line-height:1.7}
-.film-body .cr b{display:block;font-weight:500}
-.watch{display:inline-flex;background:none;color:inherit;cursor:pointer;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);transition:background .2s,color .2s}
-.watch:hover{background:var(--y);color:#000;border-color:var(--y)}
-.acc .row{display:grid;grid-template-columns:70px minmax(0,2.4fr) minmax(0,1.4fr) minmax(0,1fr) 40px;gap:12px;padding:14px 0;border-top:1px dashed var(--thin);font-size:15px;align-items:baseline;transition:color .2s}
-.acc .row:first-child{border-top:0}
-.acc a.row:hover{color:var(--y)}
-.acc .row .go{text-align:right}
-@media(max-width:700px){
-  .acc summary{grid-template-columns:44px minmax(0,1fr) auto}.acc summary .kind{display:none}
-  .film-body{grid-template-columns:minmax(0,1fr)}.film-body p,.film-body .cr{grid-column:1}.film-body>.m{display:none}
-  .acc .row{grid-template-columns:minmax(0,1fr) auto}.acc .row .hide-sm,.acc .row>.m.mute:first-child{display:none}
-}
-
-/* specs */
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--line);border-left:1px solid var(--thin)}
-.spec{border-right:1px solid var(--thin);border-bottom:1px solid var(--thin);padding:18px;transition:background .2s,color .2s}
-.spec b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(44px,6vw,96px);line-height:.9;margin-top:24px;text-transform:uppercase}
-.spec:hover{background:var(--y);color:#000}
-.spec:hover .mute{color:#000}
-@media(max-width:760px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* contact sheet */
-.sheet{background:#000;padding:28px 20px;position:relative;border:1px solid var(--thin)}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;padding:26px 0}
-.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:radial-gradient(circle at 10px 6px,#f1efe8 0 4px,transparent 4.5px);background-size:26px 12px;opacity:.45}
-.strip::before{top:4px}.strip::after{bottom:4px}
-.frame{position:relative;aspect-ratio:3/2;overflow:hidden;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s;cursor:pointer}
-.frame img{filter:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.frame:hover,.frame:focus-visible{outline-color:var(--y)}
-.frame:hover img,.frame:focus-visible img{transform:scale(1.06)}
-.frame .no{position:absolute;left:8px;bottom:8px;color:#f1efe8;font-family:var(--mono);font-size:11px;letter-spacing:.08em;background:rgba(11,11,12,.72);padding:4px 7px}
-.frame .tag{position:absolute;right:8px;top:8px;background:var(--y);color:#000;padding:4px 7px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.frame:hover .tag{transform:scale(1)}
-.sheet-cap{display:flex;justify-content:space-between;gap:12px;color:#aaa;padding:10px 4px 0;flex-wrap:wrap}
-@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--g);border-top:2px solid var(--line);padding-top:24px}
-.about p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:56ch}
-.about p+p{margin-top:18px;color:#cfccc5}
-.side{border-left:1px solid var(--thin);padding-left:var(--g);display:flex;flex-direction:column;gap:28px}
-.side p{font-size:15px;color:#cfccc5;margin-top:10px;line-height:1.55}
-.xfade{display:flex;align-items:center;gap:12px;margin-top:14px}
-.xfade i{flex:1;height:2px;background:linear-gradient(90deg,var(--ink),var(--y))}
-@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--thin);padding-top:24px}}
-
-/* book */
-.book{background:var(--y);color:#000;padding:12vh var(--g) 0}
-.book h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(76px,17vw,300px);line-height:.8;display:block}
-.book h2 a{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.book h2 a:hover{transform:skewX(-8deg)}
-.reps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #000;margin-top:6vh}
-.reps>div{padding:22px 20px 22px 0;border-right:1px solid rgba(0,0,0,.4)}
-.reps>div+div{padding-left:20px}
-.reps>div:last-child{border-right:0}
-.reps p{margin-top:12px;line-height:1.7}
-.reps a{border-bottom:1px solid #000}
-.reps a:hover{background:#000;color:var(--y)}
-@media(max-width:760px){.reps{grid-template-columns:minmax(0,1fr)}.reps>div{border-right:0;padding-left:0!important;border-bottom:1px solid rgba(0,0,0,.3)}}
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:2px solid #000;padding:18px 0 28px}
-.foot nav{display:flex;flex-wrap:wrap;gap:22px}
-.foot a:hover{text-decoration:underline}
-.foot img{width:22px;height:22px;filter:invert(1);display:inline-block;vertical-align:middle;margin-right:8px}
-
-.modal{position:fixed;inset:0;z-index:150;background:rgba(5,5,6,.95);display:none;place-items:center;padding:var(--g);color:#fff}
-.modal.open{display:grid}
-.modal-box{width:min(1100px,100%);display:grid;place-items:center;border:2px solid var(--y)}
-.modal-box img{max-height:82vh;width:auto;height:auto;filter:none}
-.modal-box.video{display:block;border:0}
-.vid{position:relative;aspect-ratio:16/9;width:100%;background:#000;border:2px solid var(--y)}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-cap{width:100%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px}
-.vid-cap a{color:var(--y)}
-.modal-close{position:absolute;top:18px;right:var(--g);background:var(--y);border:0;color:#000;padding:10px 14px;min-height:40px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="cursor" aria-hidden="true"></div>
 
 <header class="slate m">
-  <a href="#top" class="brandcell" aria-label="Forerunner home"><img src="assets/symbol.png" alt=""><span><span class="mute">Prod.</span>Forerunner</span></a>
-  <a href="#films"><span class="mute">Scene 01</span>Films</a>
-  <a href="#photography"><span class="mute">Scene 02</span>Photo</a>
-  <a href="#digital" class="hide-sm"><span class="mute">Scene 03</span>Digital</a>
-  <a href="#about" class="hide-sm"><span class="mute">Scene 04</span>About</a>
-  <a href="#book" class="hide-sm"><span class="mute">Timecode</span><span class="tc" id="tc">00:00:00:00</span></a>
+  <a href="index.html" class="brandcell" aria-label="Forerunner home"><img src="assets/symbol.png" alt=""><span><span class="mute">Prod.</span>Forerunner</span></a>
+  <a href="index.html#films" aria-current="page"><span class="mute">Scene 01</span>Films</a>
+  <a href="photo.html"><span class="mute">Scene 02</span>Photo</a>
+  <a href="digital.html"><span class="mute">Scene 03</span>Digital</a>
+  <a href="about.html"><span class="mute">Scene 04</span>About</a>
+  <a href="#book"><span class="mute">Scene 05</span>Contact</a>
+  <div class="hide-sm"><span class="mute">Timecode</span><span class="tc" id="tc">00:00:00:00</span></div>
 </header>
 
 <main id="top">
@@ -228,7 +44,7 @@ section{padding:12vh var(--g)}
 </div></div>
 
 <section id="films">
-  <div class="sh"><h2>Films</h2><span class="m mute">Roll 02 · 6 shorts · Director, DP, editor</span></div>
+  <div class="sh"><h2>Films</h2><span class="m mute">Roll 01 · 6 shorts · Director, DP, editor</span></div>
   <div class="reel" role="button" tabindex="0" data-vimeo="982111174" data-title="Cinematography &amp; editing reel 2024" aria-label="Play Cinematography and Editing Reel 2024">
     <img src="assets/light-posts.jpg" alt="">
     <div class="hud m">
@@ -240,71 +56,17 @@ section{padding:12vh var(--g)}
   </div>
   <div class="acc" id="filmAcc"></div>
 </section>
-
-<section id="specs" style="padding-top:0">
-  <div class="sh"><h2>Specs</h2><span class="m mute">At a glance</span></div>
-  <div class="specs">
-    <div class="spec"><span class="m mute">Narrative shorts produced</span><b><span class="count" data-to="20">20</span>+</b></div>
-    <div class="spec"><span class="m mute">Pepperdine faculty honor</span><b>Top grad</b></div>
-    <div class="spec"><span class="m mute">Published stories</span><b><span class="count" data-to="3">3</span></b></div>
-    <div class="spec"><span class="m mute">Home base</span><b>L.A.</b></div>
-  </div>
-</section>
-
-<section id="photography" style="padding-top:0">
-  <div class="sh"><h2>Contact<br>Sheet</h2><span class="m mute">Roll 03 · 6 frames · click to enlarge</span></div>
-  <div class="sheet">
-    <div class="strip" id="strip"></div>
-    <div class="sheet-cap m"><span>Photography ▸ Kenneth Vargas</span><span>Portraits · Destinations · Street · Events · Light · Cars</span></div>
-  </div>
-</section>
-
-<section id="digital" style="padding-top:0">
-  <div class="sh"><h2>Digital</h2><span class="m mute">Roll 04 · Audio, stories, short form</span></div>
-  <div class="acc">
-    <details open><summary><span class="m mute">04A</span><h3>Audio</h3><span class="m kind">Producer, co-host</span><span class="plus">+</span></summary><div class="rows">
-      <a class="row" href="https://tr.ee/Y0umIOKoTN"><span class="m mute">Pod</span><span>RISE Roundtable, the flagship podcast of Pepperdine's RISE program</span><span class="hide-sm mute">Being human, its trials and joys</span><span class="hide-sm m yl">All episodes</span><span class="go">↗</span></a>
-      <a class="row" href="https://open.spotify.com/episode/7G736OuSNPxmAl6aeEI7I9"><span class="m mute">Ep</span><span>RISE Roundtable episode</span><span class="hide-sm mute">Spotify</span><span class="hide-sm m yl">Audio</span><span class="go">↗</span></a>
-      <a class="row" href="https://open.spotify.com/episode/0VDhqdlB9w2eC4YSnIN0h0"><span class="m mute">Ep</span><span>RISE Roundtable episode</span><span class="hide-sm mute">Spotify</span><span class="hide-sm m yl">Audio</span><span class="go">↗</span></a>
-      <a class="row" href="https://open.spotify.com/episode/7Cp2Z8MHgrgiNKus4cFoCP"><span class="m mute">Ep</span><span>RISE Roundtable video episode</span><span class="hide-sm mute">Spotify</span><span class="hide-sm m yl">Video</span><span class="go">↗</span></a>
-    </div></details>
-    <details><summary><span class="m mute">04B</span><h3>Stories</h3><span class="m kind">Writer, reporter, photographer</span><span class="plus">+</span></summary><div class="rows">
-      <a class="row" href="https://www.forerunnerstudios.com/pch-story"><span class="m mute">2024</span><span>Amid new safety programs, Malibu workers grapple with commuting and parking along PCH</span><span class="hide-sm mute">Writer, reporter, photographer</span><span class="hide-sm m yl">Apr 15</span><span class="go">↗</span></a>
-      <a class="row" href="https://pepperdine-graphic.com/organizations-policies-volunteers-and-more-help-address-animal-overcrowding-in-the-l-a-shelter-system/"><span class="m mute">2023</span><span>Organizations, policies and volunteers help address animal overcrowding in L.A. shelters</span><span class="hide-sm mute">Co-writer · Pepperdine Graphic</span><span class="hide-sm m yl">Aug 11</span><span class="go">↗</span></a>
-      <a class="row" href="https://www.forerunnerstudios.com/active-shooter-protocol-story"><span class="m mute">2022</span><span>Students respond to Pepperdine's active shooter protocol</span><span class="hide-sm mute">Writer, reporter, photographer</span><span class="hide-sm m yl">Dec 5</span><span class="go">↗</span></a>
-    </div></details>
-    <details><summary><span class="m mute">04C</span><h3>Short form</h3><span class="m kind">Videographer, editor, colorist</span><span class="plus">+</span></summary><div class="rows">
-      <a class="row" href="https://www.instagram.com/reel/C85XlGPylwP/"><span class="m mute">Reel</span><span>Pepperdine RISE</span><span class="hide-sm mute">@pepperdinerise</span><span class="hide-sm m yl">Instagram</span><span class="go">↗</span></a>
-      <a class="row" href="https://www.instagram.com/reel/C0SS-2RSCcX/"><span class="m mute">Reel</span><span>Pepperdine Jumpstart</span><span class="hide-sm mute">@pepperdine_jumpstart</span><span class="hide-sm m yl">Instagram</span><span class="go">↗</span></a>
-      <a class="row" href="https://www.instagram.com/reel/CsEsv3cIe47/"><span class="m mute">Reel</span><span>Psi Upsilon</span><span class="hide-sm mute">@pepperdinepsiu</span><span class="hide-sm m yl">Instagram</span><span class="go">↗</span></a>
-    </div></details>
-  </div>
-</section>
-
-<section id="about" style="padding-top:0">
-  <div class="sh"><h2>About</h2><a class="m" href="https://www.forerunnerstudios.com/s/Resume-for-Online-Use.pdf" data-cursor="PDF">Résumé PDF ↓</a></div>
-  <div class="about">
-    <div>
-      <p>Kenneth Vargas is a film producer, cinematographer and editor based in Los Angeles. He found filmmaking at the Los Angeles County High School for the Arts, then studied Screen Arts with a minor in Journalism at Pepperdine University, where the faculty named him Outstanding Screen Arts Graduate.</p>
-      <p>He has produced more than twenty narrative shorts and works across podcast production and social content. As an LGBTQ+ Latino filmmaker, he makes inclusive, intimate stories that challenge audiences to see from another perspective.</p>
-    </div>
-    <aside class="side">
-      <div><span class="m mute">Playlists</span><p>Curated like a cut: a sequenced track list, a cover photo and one unifying title. Play them in order with crossfade set to eight seconds.</p><div class="xfade m" aria-hidden="true"><span>Out</span><i></i><span class="yl">8s</span><i></i><span>In</span></div></div>
-      <div><span class="m mute">Disciplines</span><p>Directing, producing, cinematography, editing, color, photography, podcast production, reporting.</p></div>
-    </aside>
-  </div>
-</section>
 </main>
 
 <section class="book" id="book">
   <span class="m">Scene 05 — That's a wrap</span>
-  <h2><a href="https://www.linkedin.com/in/kenneth-vargas/" data-cursor="Say hi">Work with<br>Kenneth</a></h2>
+  <h2><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together" data-cursor="Say hi">Work with<br>Kenneth</a></h2>
   <div class="reps">
-    <div><span class="m" style="opacity:.65">Projects</span><p>Films, branded work, photography and podcasts. Reach out on <a href="https://www.linkedin.com/in/kenneth-vargas/">LinkedIn</a> to talk about the story.</p></div>
-    <div><span class="m" style="opacity:.65">Watch & follow</span><p><a href="https://vimeo.com/user108082365">Vimeo</a><br><a href="https://www.instagram.com/biggreasy/">Instagram @biggreasy</a></p></div>
+    <div><span class="m" style="opacity:.65">Projects</span><p>Films, branded work, photography and podcasts. <a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together">Get in touch</a> to talk about the story.</p></div>
+    <div><span class="m" style="opacity:.65">Watch & follow</span><p><a href="https://vimeo.com/user108082365">Vimeo</a><br><a href="https://www.instagram.com/biggreasy/">Instagram @biggreasy</a><br><a href="https://www.linkedin.com/in/kenneth-vargas/">LinkedIn</a></p></div>
     <div><span class="m" style="opacity:.65">Based in</span><p>Los Angeles, California<br><a href="https://www.forerunnerstudios.com/s/Resume-for-Online-Use.pdf">Download résumé</a></p></div>
   </div>
-  <div class="foot m"><span><img src="assets/symbol.png" alt="">© <span id="yr">2026</span> Forerunner · Kenneth Vargas</span><nav><a href="#films">Films</a><a href="#photography">Photo</a><a href="#digital">Digital</a><a href="#about">About</a></nav></div>
+  <div class="foot m"><span><img src="assets/symbol.png" alt="">© <span id="yr">2026</span> Forerunner · Kenneth Vargas</span><nav><a href="index.html#films">Films</a><a href="photo.html">Photo</a><a href="digital.html">Digital</a><a href="about.html">About</a><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Hello">Contact</a></nav></div>
 </section>
 
 <div class="modal" id="modal" data-lenis-prevent>
@@ -326,24 +88,11 @@ section{padding:12vh var(--g)}
     {t:'City Symphony: Arlington Garden', k:'City symphony', d:'A portrait of a beautiful community park in Pasadena, California, told through rhythm and image.', c:[['Director, cinematographer','Kenneth Vargas']]}
   ];
   document.getElementById('filmAcc').innerHTML = films.map((f, i) => `
-    <details${i === 0 ? ' open' : ''}><summary><span class="m mute">02${'ABCDEF'[i]}</span><h3>${esc(f.t)}</h3><span class="m kind">${esc(f.k)}</span><span class="plus">+</span></summary>
+    <details${i === 0 ? ' open' : ''}><summary><span class="m mute">01${'ABCDEF'[i]}</span><h3>${esc(f.t)}</h3><span class="m kind">${esc(f.k)}</span><span class="plus">+</span></summary>
       <div class="film-body"><span class="m mute">Logline</span>
         <div style="grid-column:2"><p style="grid-column:auto">${esc(f.d)}</p>${f.vimeo ? `<button type="button" class="watch m" data-vimeo="${esc(f.vimeo)}" data-title="${esc(f.t)}" data-cursor="Play">▶ Watch</button>` : `<a class="watch m" href="${esc(VIMEO)}" data-cursor="Vimeo">▶ Watch on Vimeo</a>`}</div>
         <div class="cr m">${f.c.map(([r, n]) => `<span class="mute">${esc(r)}</span><b>${esc(n)}</b>`).join('')}</div>
       </div></details>`).join('');
-
-  const shots = [
-    ['hero-portrait.jpg', 'Portraits', 'Magenta long-exposure portrait', '70% 40%'],
-    ['destinations.jpg', 'Destinations', 'Seven Magic Mountains in the Nevada desert', '50% 50%'],
-    ['shot-on-iphone.jpg', 'Shot on iPhone', 'Street protest with a Mi Cuerpo Mi Elección sign', '50% 45%'],
-    ['events.jpg', 'Events', 'A child and a volunteer laughing at a community event', '40% 40%'],
-    ['light-posts.jpg', 'Light posts', 'A lone light post against a sunset', '50% 50%'],
-    ['cars.jpg', 'Cars', 'A rusted vintage van on a lawn', '50% 55%']
-  ];
-  document.getElementById('strip').innerHTML = shots.map(([f, l, a, p], i) => `
-    <div class="frame" tabindex="0" role="button" aria-label="Enlarge ${esc(l)}" data-full="assets/${esc(f)}"><img src="assets/${esc(f)}" alt="${esc(a)}" style="object-position:${esc(p)}"><span class="no">0${i + 1}A ▸ ${esc(l)}</span><span class="tag m">Select</span></div>`).join('');
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
@@ -351,160 +100,6 @@ section{padding:12vh var(--g)}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pad = n => String(n).padStart(2, '0');
-
-  /* Fit the giant name to the container width */
-  const nm = document.querySelector('.hero h1');
-  const fit = () => { nm.style.fontSize = '100px'; const W = nm.parentElement.clientWidth - parseFloat(getComputedStyle(nm.parentElement).paddingLeft) * 2; const t = W * (innerWidth < 700 ? .82 : .46); nm.style.fontSize = Math.min(100 * t / nm.scrollWidth, innerHeight * .26) + 'px'; };
-  fit();
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); window.ScrollTrigger && ScrollTrigger.refresh(); });
-  addEventListener('resize', fit);
-
-  /* Hero rule: sits at the top of the hero row, behind Kenny, fading out just before it meets his silhouette */
-  const hero = document.querySelector('.hero'), hl = document.querySelector('.hline'), row = document.querySelector('.hero-row'), cut = document.querySelector('.hero .cut');
-  let alpha = null, aw = 0, ah = 0;
-  const readAlpha = () => {
-    try {
-      aw = 320; ah = Math.round(aw * cut.naturalHeight / cut.naturalWidth);
-      const c = document.createElement('canvas'); c.width = aw; c.height = ah;
-      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(cut, 0, 0, aw, ah);
-      const d = x.getImageData(0, 0, aw, ah).data; alpha = new Uint8Array(aw * ah);
-      for (let i = 0; i < aw * ah; i++) alpha[i] = d[i * 4 + 3];
-    } catch (e) { alpha = null; }
-  };
-  const placeLine = () => {
-    const hr = hero.getBoundingClientRect(), y = row.getBoundingClientRect().top;
-    hl.style.top = (y - hr.top) + 'px';
-    const lr = hl.getBoundingClientRect(), W = lr.width;
-    if (!cut.naturalWidth) return;
-    const r = cut.getBoundingClientRect(), sc = Math.min(r.width / cut.naturalWidth, r.height / cut.naturalHeight);
-    const cw = cut.naturalWidth * sc, ch = cut.naturalHeight * sc, cl = r.right - cw, ct = r.bottom - ch;
-    let edge = cl;
-    if (alpha) {
-      const phone = innerWidth <= 700, pad = phone ? 4 : 24, y0 = Math.floor((y - pad - ct) / ch * ah), y1 = Math.ceil((y + pad - ct) / ch * ah);
-      let minX = aw;
-      const maskAt = f => phone ? Math.min(1, f / .28) : (f < .14 ? f / .14 * .35 : Math.min(1, .35 + (f - .14) / .26 * .65)); // matches the CSS mask on .cut
-      for (let yy = Math.max(0, y0); yy <= Math.min(ah - 1, y1); yy++) {
-        const k = maskAt(1 - yy / ah);
-        for (let xx = 0; xx < minX; xx++) if (alpha[yy * aw + xx] * k > 60) { minX = xx; break; }
-      }
-      edge = (y1 < 0 || y0 > ah - 1 || minX === aw) ? Infinity : cl + minX / aw * cw;
-    }
-    const fe = edge - lr.left - 16, fade = Math.max(80, Math.min(220, W * .14));
-    if (!isFinite(fe) || fe >= W) { hl.style.setProperty('--fs', '100%'); hl.style.setProperty('--fe', '100%'); return; }
-    hl.style.setProperty('--fe', Math.max(0, fe) + 'px'); hl.style.setProperty('--fs', Math.max(0, fe - fade) + 'px');
-  };
-  let lq = 0; const queueLine = () => { if (!lq) lq = requestAnimationFrame(() => { lq = 0; placeLine(); }); };
-  const initLine = () => { readAlpha(); placeLine(); };
-  cut.complete ? initLine() : cut.addEventListener('load', initLine);
-  addEventListener('resize', queueLine); addEventListener('scroll', queueLine, { passive: true });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(queueLine);
-  setTimeout(queueLine, 2200);
-
-  /* Running timecode (24fps) */
-  const tc = document.getElementById('tc'), t0 = performance.now();
-  const tick = () => { const f = Math.floor((performance.now() - t0) / 1000 * 24); tc.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`; requestAnimationFrame(tick); };
-  tick();
-
-  /* Lightbox */
-  const modal = document.getElementById('modal'), box = document.getElementById('modal-box');
-  let lenis = null;
-  const show = () => { modal.classList.add('open'); lenis && lenis.stop(); window.gsap && gsap.from(box, { scale: .94, opacity: 0, duration: .5, ease: 'expo.out' }); };
-  const open = src => { box.className = 'modal-box'; box.innerHTML = ''; const im = new Image(); im.src = src; im.alt = ''; box.appendChild(im); show(); };
-  const close = () => { modal.classList.remove('open'); box.innerHTML = ''; lenis && lenis.start(); };
-  const esc2 = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const playVideo = (id, title) => {
-    if (!/^\d+$/.test(id)) return;
-    box.className = 'modal-box video';
-    box.innerHTML = `<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?autoplay=1&autopause=0&title=0&byline=0&portrait=0&color=ffd60a" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="${esc2(title)}"></iframe></div><div class="vid-cap m"><span>${esc2(title)}</span><span class="mute">Esc to close</span></div>`;
-    show();
-  };
-  document.querySelectorAll('[data-vimeo]').forEach(el => {
-    const go = e => { e.preventDefault(); playVideo(el.dataset.vimeo, el.dataset.title || ''); };
-    el.addEventListener('click', go);
-    if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && go(e));
-  });
-  document.querySelectorAll('.frame').forEach(f => { f.addEventListener('click', () => open(f.dataset.full)); f.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open(f.dataset.full))); });
-  modal.addEventListener('click', e => (e.target === modal || e.target.closest('.modal-close')) && close());
-  addEventListener('keydown', e => e.key === 'Escape' && close());
-
-  if (!(window.gsap && window.ScrollTrigger)) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const hasSplit = !!window.SplitText, hasScramble = !!window.ScrambleTextPlugin;
-  if (hasSplit) gsap.registerPlugin(SplitText);
-  if (hasScramble) gsap.registerPlugin(ScrambleTextPlugin);
-
-  if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.12 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href'); if (id.length < 2) return e.preventDefault();
-    const el = document.querySelector(id); if (!el) return;
-    e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: -50, duration: 1.2 }) : el.scrollIntoView({ behavior: 'smooth' });
-  }));
-
-  /* Custom cursor */
-  const cur = document.querySelector('.cursor');
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const xTo = gsap.quickTo(cur, 'x', { duration: .25, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: .25, ease: 'power3' });
-    addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
-    const grow = label => { cur.textContent = label; gsap.to(cur, { width: label ? 84 : 36, height: label ? 84 : 36, duration: .35, ease: 'expo.out' }); };
-    const shrink = () => { cur.textContent = ''; gsap.to(cur, { width: 12, height: 12, duration: .35, ease: 'expo.out' }); };
-    document.querySelectorAll('a, summary, button').forEach(el => { el.addEventListener('mouseenter', () => grow(el.dataset.cursor || '')); el.addEventListener('mouseleave', shrink); });
-    document.querySelectorAll('.frame').forEach(el => { el.addEventListener('mouseenter', () => grow('View')); el.addEventListener('mouseleave', shrink); });
-    const reel = document.querySelector('.reel'); reel.addEventListener('mouseenter', () => grow('Play')); reel.addEventListener('mouseleave', shrink);
-  }
-  if (reduce) return;
-
-  /* Hero intro */
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.hero h1 .w', { yPercent: 105, duration: 1.3, stagger: .12 }, .15)
-    .from('.hero-row > *', { opacity: 0, y: 20, stagger: .08, duration: .9 }, .7)
-    .from('.hero .cut', { xPercent: 8, opacity: 0, duration: 1.8 }, .2);
-  gsap.to('.hero .cut', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  const roles = ['Director', 'Cinematographer', 'Editor', 'Producer', 'Photographer', 'Storyteller'];
-  let ri = 0;
-  if (hasScramble) setInterval(() => { ri = (ri + 1) % roles.length; gsap.to('#typecast', { duration: 1, scrambleText: { text: roles[ri], chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', speed: .6 } }); }, 2600);
-
-  /* Ticker reverses with scroll direction */
-  const tk = document.querySelector('.ticker-inner'); tk.innerHTML += tk.innerHTML;
-  const loop = gsap.to(tk, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-  if (lenis) lenis.on('scroll', ({ direction, velocity }) => gsap.to(loop, { timeScale: (direction || 1) * (1 + Math.min(Math.abs(velocity) / 6, 5)), duration: .2, overwrite: true }));
-
-  /* Section titles */
-  if (hasSplit) document.querySelectorAll('.sh h2').forEach(h => {
-    const s = new SplitText(h, { type: 'chars', mask: 'chars' });
-    gsap.from(s.chars, { yPercent: 100, stagger: .025, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
-  });
-
-  /* Contact sheet frames develop in */
-  gsap.from('.frame', { clipPath: 'inset(0 0 100% 0)', stagger: .08, duration: 1.1, ease: 'expo.inOut', scrollTrigger: { trigger: '.strip', start: 'top 75%' } });
-
-  /* Spec counters */
-  document.querySelectorAll('.count').forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.dataset.to, duration: 1.6, ease: 'power2.out', onUpdate: () => { c.textContent = Math.round(o.v); }, scrollTrigger: { trigger: c, start: 'top 90%' } }); });
-  gsap.from('.spec', { opacity: 0, y: 30, stagger: .07, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.specs', start: 'top 85%' } });
-
-  /* Reel: scroll scrubs the playhead */
-  const rtc = document.getElementById('reel-tc'), bar = document.querySelector('.progress i');
-  ScrollTrigger.create({ trigger: '.reel', start: 'top 80%', end: 'bottom 20%', scrub: true, onUpdate: s => { bar.style.width = (s.progress * 100) + '%'; const sec = Math.round(s.progress * 134); rtc.textContent = `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`; } });
-  gsap.from('.reel img', { scale: 1.25, ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-  /* Accordions */
-  document.querySelectorAll('.acc details').forEach(d => d.addEventListener('toggle', () => {
-    if (d.open) gsap.from(d.querySelectorAll('.row, .film-body > *'), { opacity: 0, x: -20, stagger: .05, duration: .5, ease: 'power3.out' });
-    ScrollTrigger.refresh();
-  }));
-
-  /* Closing CTA */
-  gsap.from('.book h2 a', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.book', start: 'top 70%' } });
-  addEventListener('load', () => ScrollTrigger.refresh());
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

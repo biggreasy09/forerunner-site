@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Kenneth Vargas</title>
+<meta name="description" content="About Kenneth Vargas, a Los Angeles producer, cinematographer and editor.">
+<meta property="og:title" content="About — Kenneth Vargas">
+<meta property="og:description" content="About Kenneth Vargas, a Los Angeles producer, cinematographer and editor.">
+<meta property="og:image" content="assets/kenny.webp">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="slate m">
+  <a href="index.html" class="brandcell" aria-label="Forerunner home"><img src="assets/symbol.png" alt=""><span><span class="mute">Prod.</span>Forerunner</span></a>
+  <a href="index.html#films"><span class="mute">Scene 01</span>Films</a>
+  <a href="photo.html"><span class="mute">Scene 02</span>Photo</a>
+  <a href="digital.html"><span class="mute">Scene 03</span>Digital</a>
+  <a href="about.html" aria-current="page"><span class="mute">Scene 04</span>About</a>
+  <a href="#book"><span class="mute">Scene 05</span>Contact</a>
+  <div class="hide-sm"><span class="mute">Timecode</span><span class="tc" id="tc">00:00:00:00</span></div>
+</header>
+<main id="top">
+<section class="page-hero">
+  <span class="m mute">Scene 04 · About</span>
+  <h1>About</h1>
+  <div class="lede"><p>Producer, cinematographer and editor in Los Angeles, making inclusive, intimate stories.</p><span class="m"><span class="mute">Screen Arts</span><br>Pepperdine University<br><a href="https://www.forerunnerstudios.com/s/Resume-for-Online-Use.pdf" data-cursor="PDF">Résumé PDF ↓</a></span></div>
+</section>
+
+<section id="bio" class="stack-sec">
+  <div class="about" style="border-top:0;padding-top:0">
+    <div>
+      <p>Kenneth Vargas is a film producer, cinematographer and editor based in Los Angeles. He found filmmaking at the Los Angeles County High School for the Arts, then studied Screen Arts with a minor in Journalism at Pepperdine University, where the faculty named him Outstanding Screen Arts Graduate.</p>
+      <p>He has produced more than twenty narrative shorts and works across podcast production and social content. As an LGBTQ+ Latino filmmaker, he makes inclusive, intimate stories that challenge audiences to see from another perspective.</p>
+    </div>
+    <aside class="side">
+      <div><span class="m mute">Playlists</span><p>Curated like a cut: a sequenced track list, a cover photo and one unifying title. Play them in order with crossfade set to eight seconds.</p><div class="xfade m" aria-hidden="true"><span>Out</span><i></i><span class="yl">8s</span><i></i><span>In</span></div></div>
+      <div><span class="m mute">Disciplines</span><p>Directing, producing, cinematography, editing, color, photography, podcast production, reporting.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section id="specs" class="stack-sec">
+  <div class="sh"><h2>Specs</h2><span class="m mute">At a glance</span></div>
+  <div class="specs">
+    <div class="spec"><span class="m mute">Narrative shorts produced</span><b><span class="count" data-to="20">20</span>+</b></div>
+    <div class="spec"><span class="m mute">Pepperdine faculty honor</span><b>Top grad</b></div>
+    <div class="spec"><span class="m mute">Published stories</span><b><span class="count" data-to="3">3</span></b></div>
+    <div class="spec"><span class="m mute">Home base</span><b>L.A.</b></div>
+  </div>
+</section>
+</main>
+
+<section class="book" id="book">
+  <span class="m">Scene 05 — That's a wrap</span>
+  <h2><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together" data-cursor="Say hi">Work with<br>Kenneth</a></h2>
+  <div class="reps">
+    <div><span class="m" style="opacity:.65">Projects</span><p>Films, branded work, photography and podcasts. <a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Working together">Get in touch</a> to talk about the story.</p></div>
+    <div><span class="m" style="opacity:.65">Watch & follow</span><p><a href="https://vimeo.com/user108082365">Vimeo</a><br><a href="https://www.instagram.com/biggreasy/">Instagram @biggreasy</a><br><a href="https://www.linkedin.com/in/kenneth-vargas/">LinkedIn</a></p></div>
+    <div><span class="m" style="opacity:.65">Based in</span><p>Los Angeles, California<br><a href="https://www.forerunnerstudios.com/s/Resume-for-Online-Use.pdf">Download résumé</a></p></div>
+  </div>
+  <div class="foot m"><span><img src="assets/symbol.png" alt="">© <span id="yr">2026</span> Forerunner · Kenneth Vargas</span><nav><a href="index.html#films">Films</a><a href="photo.html">Photo</a><a href="digital.html">Digital</a><a href="about.html">About</a><a href="https://www.linkedin.com/in/kenneth-vargas/" data-email data-subject="Hello">Contact</a></nav></div>
+</section>
+
+<div class="modal" id="modal" data-lenis-prevent>
+  <button class="modal-close m">Close ✕</button>
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
